@@ -3,9 +3,10 @@
 [All GitHub issues](https://github.com/wasti4/bug-replay/issues?q=is%3Aissue) ·
 [Report a bug](https://github.com/wasti4/bug-replay/issues/new/choose)
 
-The team tracked these defects locally during development. The register was
-transferred to GitHub for the final release. GitHub timestamps show when
-the records were published. The BR numbers identify the original entries.
+These five entries were tracked locally and imported on 1 January 2027 as part of
+verification of the [release snapshot](https://github.com/wasti4/bug-replay/tree/12d5b867836fd0ebd1ed89c9c59cf6ec85338120).
+The BR numbers refer to the local register. Each link opens a closed issue
+with reproduction steps, the resolution and source references.
 
 ## Report an issue
 
@@ -29,11 +30,11 @@ State count and completion flag, if available
 
 | ID | Status | Symptom | Resolution and check |
 | --- | --- | --- | --- |
-| BR-01 | Fixed | Opening a shared run or history item could change the loop bound. | Run at MAX_LOOP 2, share, change to 9, then reopen history and the link separately. Both restore 2. |
-| BR-02 | Fixed | A trace could remain visible after editing the source or bound. | Run a sample and change the bound. Run again and edit a line. Each edit clears the old outcome. |
-| BR-03 | Fixed | An encoded seed of 33 could be mistaken for a run without a seed. | Encoding and decoding a run preserves seed 33. An unseeded schedule still has a null seed. |
-| BR-04 | Fixed | Malformed or excessively large repeat counts could be expanded. | Schedule decoding rejects invalid counts and expansions above 500,000 choices. |
-| BR-05 | Fixed | The presentation script sent offline users to the development port. | Follow [the demo script](../DEMO.md). Open the address printed by the launcher, including any fallback port. |
+| [BR-01](https://github.com/wasti4/bug-replay/issues/1) | Fixed | Opening a shared run or history item could change the loop bound. | Run at MAX_LOOP 2, share, change to 9, then reopen history and the link separately. Both restore 2. |
+| [BR-02](https://github.com/wasti4/bug-replay/issues/2) | Fixed | A trace could remain visible after editing the source or bound. | Run a sample and change the bound. Run again and edit a line. Each edit clears the old outcome. |
+| [BR-03](https://github.com/wasti4/bug-replay/issues/3) | Fixed | An encoded seed of 33 could be mistaken for a run without a seed. | Encoding and decoding a run preserves seed 33. An unseeded schedule still has a null seed. |
+| [BR-04](https://github.com/wasti4/bug-replay/issues/4) | Fixed | Malformed or excessively large repeat counts could be expanded. | Schedule decoding rejects invalid counts and expansions above 500,000 choices. |
+| [BR-05](https://github.com/wasti4/bug-replay/issues/5) | Fixed | The presentation script sent offline users to the development port. | Follow [the demo script](../DEMO.md). Open the address printed by the launcher, including any fallback port. |
 
 BR-01 and BR-02 are covered by `e2e/smoke.spec.ts`. BR-03 and BR-04 are
 covered by `packages/engine/test/explorer.test.ts`. For BR-05, use the

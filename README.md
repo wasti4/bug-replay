@@ -39,8 +39,12 @@ A **Git clone or GitHub source ZIP** contains source code only. Run
 For the development server, follow the instructions below.
 
 [Demo walkthrough](DEMO.md) · [User guide](docs/USER_GUIDE.md) ·
-[GitHub Issues](https://github.com/wasti4/bug-replay/issues) ·
+[GitHub Issues](https://github.com/wasti4/bug-replay/issues?q=is%3Aissue) ·
 [Release issue register](docs/ISSUES.md)
+
+The [five resolved issues](https://github.com/wasti4/bug-replay/issues?q=is%3Aissue%20is%3Aclosed)
+cover replay settings, stale results, schedule encoding, input validation and
+the offline launch instructions. Each entry links to the relevant code or guide.
 
 ## Quick start from source
 
