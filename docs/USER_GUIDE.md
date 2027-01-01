@@ -93,7 +93,7 @@ Press **Advanced mode →** in the top bar (and **← Simple mode** to come back
 | ---------- | --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Run**    | `R` | Runs the program once with a random scheduler — like real life. Sometimes it works, sometimes it hangs. Every run is recorded and can be replayed exactly. |
 | **Stress** | `S` | 1000 random runs. Shows how often each outcome happens ("fails in 34.9 % of runs — a heisenbug"). Click a seed to replay that run.                         |
-| **Hunt**   | `H` | Explores reachable states within a budget. A deadlock result includes a shortest failing schedule.                       |
+| **Hunt**   | `H` | Explores reachable states within a budget. A deadlock result includes a shortest failing schedule.                                                         |
 
 ## Reading the result
 

@@ -1,7 +1,7 @@
-import { DiffEditor } from '@monaco-editor/react';
+import { DiffEditor, type MonacoDiffEditor } from '@monaco-editor/react';
 import type { Lang } from '@bugreplay/engine';
 import { AnimatePresence, motion } from 'motion/react';
-import { Fragment, useEffect } from 'react';
+import { Fragment, useEffect, useRef } from 'react';
 import { actions, useApp } from '../store.ts';
 
 const LANGS: [Lang, string][] = [
@@ -280,10 +280,22 @@ function VerifyResult() {
 
 function FixDiff({ original, patched }: { original: string; patched: string }) {
   const theme = useApp((s) => s.theme);
+  const diffEditor = useRef<MonacoDiffEditor | null>(null);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && useApp.setState({ showDiff: false });
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      // Detach the two private preview models before the React wrapper disposes the widget.
+      const editor = diffEditor.current;
+      diffEditor.current = null;
+      const models = editor?.getModel();
+      if (editor && models) {
+        editor.setModel(null);
+        models.original.dispose();
+        models.modified.dispose();
+      }
+    };
   }, []);
   return (
     <motion.div
@@ -329,6 +341,9 @@ function FixDiff({ original, patched }: { original: string; patched: string }) {
         </div>
         <div className="min-h-0 flex-1">
           <DiffEditor
+            onMount={(editor) => {
+              diffEditor.current = editor;
+            }}
             original={original}
             modified={patched}
             language="thr"

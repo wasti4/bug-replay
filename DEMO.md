@@ -16,14 +16,14 @@ gallery. It needs no package installation or API key.
 
 ## Walkthrough in 90 seconds
 
-| Time | Action | What to point out |
-| --- | --- | --- |
-| 0:00 | In Simple mode choose Dining Philosophers — Deadlock. Select **Run** and **Last**. | Event 8 shows three threads waiting in a cycle. Each holds one fork. |
-| 0:15 | Select **What if?** | Taking the lower-numbered fork first breaks the cycle. |
-| 0:25 | Switch to **Advanced** and choose the Dining Philosophers shortcut. If the welcome dialog is closed, load the faulty example and select **Hunt**. | The search visits 87 states. The shortest failing trace takes three steps. |
-| 0:40 | Choose **Point of no return**. Compare steps 2 and 3. | At step 2 there is still a way to finish. Once the third philosopher takes a fork, none can finish. |
-| 0:55 | In **Explain**, open **Show diff**. | Philosopher 2 takes fork 0 before fork 2. All three now follow the same ordering rule. |
-| 1:10 | Press Esc, then **Verify fix**. | The candidate passes a complete check of 72 reachable states. The original trace remains available until **Apply fix** changes the editor. |
+| Time | Action                                                                                                                                            | What to point out                                                                                                                          |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| 0:00 | In Simple mode choose Dining Philosophers — Deadlock. Select **Run** and **Last**.                                                                | Event 8 shows three threads waiting in a cycle. Each holds one fork.                                                                       |
+| 0:15 | Select **What if?**                                                                                                                               | Taking the lower-numbered fork first breaks the cycle.                                                                                     |
+| 0:25 | Switch to **Advanced** and choose the Dining Philosophers shortcut. If the welcome dialog is closed, load the faulty example and select **Hunt**. | The search visits 87 states. The shortest failing trace takes three steps.                                                                 |
+| 0:40 | Choose **Point of no return**. Compare steps 2 and 3.                                                                                             | At step 2 there is still a way to finish. Once the third philosopher takes a fork, none can finish.                                        |
+| 0:55 | In **Explain**, open **Show diff**.                                                                                                               | Philosopher 2 takes fork 0 before fork 2. All three now follow the same ordering rule.                                                     |
+| 1:10 | Press Esc, then **Verify fix**.                                                                                                                   | The candidate passes a complete check of 72 reachable states. The original trace remains available until **Apply fix** changes the editor. |
 
 ## Optional development setup
 

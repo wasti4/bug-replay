@@ -42,9 +42,10 @@ For the development server, follow the instructions below.
 [GitHub Issues](https://github.com/wasti4/bug-replay/issues?q=is%3Aissue) ·
 [Release issue register](docs/ISSUES.md)
 
-The [five resolved issues](https://github.com/wasti4/bug-replay/issues?q=is%3Aissue%20is%3Aclosed)
-cover replay settings, stale results, schedule encoding, input validation and
-the offline launch instructions. Each entry links to the relevant code or guide.
+The [six resolved issues](https://github.com/wasti4/bug-replay/issues?q=is%3Aissue%20is%3Aclosed)
+cover replay settings, stale results, schedule encoding, input validation,
+offline launch instructions and closing the repair comparison. Each entry
+links to the relevant code or guide.
 
 ## Quick start from source
 

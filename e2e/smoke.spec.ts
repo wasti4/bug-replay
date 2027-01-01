@@ -31,6 +31,31 @@ test('philosophers: Hunt finds the deadlock, PoNR marker, template explanation',
   await expect(page.getByTestId('explain')).toContainText('circular wait');
 });
 
+test('Show diff closes cleanly and verification preserves the original trace', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('/');
+  await page.getByTestId('splash-try').click();
+  await expect(page.getByTestId('outcome')).toHaveText('deadlock');
+  await page.getByTestId('jump-ponr').click();
+  await page.getByTestId('tab-explain').click();
+  const diff = page.getByTestId('diff');
+  for (const close of ['Escape', 'Close', 'Verify fix']) {
+    await page.getByTestId('show-fix').click();
+    await expect(diff.locator('.monaco-diff-editor')).toBeVisible();
+    if (close === 'Escape') await page.keyboard.press('Escape');
+    else await diff.getByRole('button', { name: close, exact: true }).click();
+    await expect(diff).toHaveCount(0);
+    if (close === 'Escape') await page.getByTestId('verify-fix').click();
+    if (close !== 'Close') {
+      await expect(page.getByTestId('verify-result')).toContainText('72 reachable states');
+    }
+  }
+  await expect(page.getByTestId('outcome')).toHaveText('deadlock');
+  await expect(page.getByTestId('step-counter')).toHaveText('step 3/3');
+  expect(errors).toEqual([]);
+});
+
 test('verify fix proves the reference fix and Run/Stress work', async ({ page }) => {
   await page.goto('/');
   await page.getByTestId('splash-try').click();
