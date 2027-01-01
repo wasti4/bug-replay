@@ -1,0 +1,19 @@
+// Dining philosophers (3 philosophers) — FIXED.
+// The last philosopher picks up the forks in the opposite order, so all
+// philosophers acquire forks in one global order (lower index first) and a
+// circular wait is impossible.
+semaphore fork[3] = 1;
+
+thread Philosopher[3] {
+  int first = tid;
+  int second = (tid + 1) % 3;
+  if (tid == 2) {
+    first = 0;
+    second = 2;
+  }
+  wait(fork[first]);
+  wait(fork[second]);
+  print("eating", tid);
+  signal(fork[second]);
+  signal(fork[first]);
+}

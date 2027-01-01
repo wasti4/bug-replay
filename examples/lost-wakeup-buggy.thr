@@ -1,0 +1,18 @@
+// Lost wakeup / missing signal — BUG: deadlock (+ a data race on `ready`).
+// The waiter checks a flag and goes to sleep; the notifier sets the flag but
+// forgets to signal. If the waiter checks before the flag is set, it sleeps
+// forever.
+bool ready = false;
+semaphore wakeup = 0;
+
+thread Waiter {
+  if (!ready) {
+    wait(wakeup);
+  }
+  print("woke up");
+}
+
+thread Notifier {
+  ready = true;
+  // BUG: missing signal(wakeup);
+}

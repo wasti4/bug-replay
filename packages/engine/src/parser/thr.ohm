@@ -1,0 +1,102 @@
+// Grammar of the Bug Replay mini-language (.thr files).
+// After editing run `npm run gen:grammar` to refresh grammar.generated.ts.
+Thr {
+  Program = TopDecl*
+
+  TopDecl = ConstDecl | SemDecl | LockDecl | VarDecl | ThreadDecl | FinalDecl
+
+  ConstDecl  = kw<"const"> Type ident "=" Exp ";"
+  VarDecl    = Type ident ArraySize? Init? ";"
+  SemDecl    = kw<"semaphore"> ident ArraySize? Init? ";"
+  LockDecl   = kw<"lock"> ident ArraySize? ";"
+  ThreadDecl = kw<"thread"> ident ArraySize? Block
+  FinalDecl  = kw<"final"> Block
+
+  ArraySize = "[" Exp "]"
+  Init      = "=" InitValue
+  InitValue = ArrayLit | Exp
+  ArrayLit  = "{" ListOf<Exp, ","> "}"
+  Type      = kw<"int"> | kw<"bool">
+
+  Block = "{" Stmt* "}"
+
+  Stmt
+    = Block
+    | VarDecl
+    | IfStmt
+    | WhileStmt
+    | RepeatStmt
+    | AtomicStmt
+    | SyncStmt
+    | AssertStmt
+    | PrintStmt
+    | SkipStmt
+    | IncStmt
+    | AssignStmt
+    | ";"  -- empty
+
+  IfStmt     = kw<"if"> "(" Exp ")" Stmt ElseClause?
+  ElseClause = kw<"else"> Stmt
+  WhileStmt  = kw<"while"> "(" Exp ")" Stmt
+  RepeatStmt = kw<"repeat"> "(" Exp ")" Stmt
+  AtomicStmt = kw<"atomic"> Block
+  SyncStmt   = syncOp "(" Target ")" ";"
+  AssertStmt = kw<"assert"> "(" Exp ")" ";"
+  PrintStmt  = kw<"print"> "(" ListOf<PrintArg, ","> ")" ";"
+  SkipStmt   = kw<"skip"> ";"
+  IncStmt    = Target incOp ";"
+  AssignStmt = Target assignOp Exp ";"
+
+  Target = ident "[" Exp "]"  -- index
+         | ident              -- plain
+
+  PrintArg = string | Exp
+
+  Exp = OrExp
+
+  OrExp  = OrExp "||" AndExp    -- bin
+         | AndExp
+  AndExp = AndExp "&&" EqExp    -- bin
+         | EqExp
+  EqExp  = EqExp eqOp RelExp    -- bin
+         | RelExp
+  RelExp = RelExp relOp AddExp  -- bin
+         | AddExp
+  AddExp = AddExp addOp MulExp  -- bin
+         | MulExp
+  MulExp = MulExp mulOp UnExp   -- bin
+         | UnExp
+  UnExp  = "!" UnExp            -- not
+         | "-" UnExp            -- neg
+         | PriExp
+  PriExp = "(" Exp ")"          -- paren
+         | number
+         | kw<"true">           -- true
+         | kw<"false">          -- false
+         | kw<"tid">            -- tid
+         | ident "[" Exp "]"    -- index
+         | ident                -- var
+
+  syncOp   = kw<"wait"> | kw<"signal"> | kw<"P"> | kw<"V"> | kw<"down"> | kw<"up"> | kw<"lock"> | kw<"unlock">
+  eqOp     = "==" | "!="
+  relOp    = "<=" | ">=" | "<" | ">"
+  addOp    = "+" | "-"
+  mulOp    = "*" | "/" | "%"
+  incOp    = "++" | "--"
+  assignOp = "+=" | "-=" | "="
+
+  kw<word>   = word ~identPart
+  ident      = ~keyword identStart identPart*
+  identStart = letter | "_"
+  identPart  = alnum | "_"
+  keyword    = kw<"int"> | kw<"bool"> | kw<"const"> | kw<"semaphore"> | kw<"lock"> | kw<"unlock">
+             | kw<"thread"> | kw<"final"> | kw<"if"> | kw<"else"> | kw<"while"> | kw<"repeat">
+             | kw<"atomic"> | kw<"assert"> | kw<"print"> | kw<"skip"> | kw<"true"> | kw<"false">
+             | kw<"tid">
+  number     = digit+
+  string     = "\"" (~"\"" ~"\n" any)* "\""
+
+  space   += comment
+  comment  = "//" (~"\n" any)*        -- line
+           | "/*" (~"*/" any)* "*/"   -- block
+}

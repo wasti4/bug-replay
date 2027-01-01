@@ -1,0 +1,10 @@
+node_modules
+dist
+.env
+*.log
+test-results
+playwright-report
+.vite
+coverage
+# archives may contain .env with the API key
+*.zip

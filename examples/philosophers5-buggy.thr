@@ -1,0 +1,16 @@
+// Dining philosophers, 5 philosophers eating twice — BUG: deadlock.
+// A bigger state space (thousands of states) for the Multiverse view.
+const int N = 5;
+semaphore fork[N] = 1;
+
+thread Philosopher[N] {
+  int left = tid;
+  int right = (tid + 1) % N;
+  repeat (2) {
+    wait(fork[left]);
+    wait(fork[right]);
+    print("eating", tid);
+    signal(fork[right]);
+    signal(fork[left]);
+  }
+}

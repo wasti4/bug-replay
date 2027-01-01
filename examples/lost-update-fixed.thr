@@ -1,0 +1,14 @@
+// Lost update — FIXED.
+// The read-modify-write is a critical section protected by a lock.
+int counter = 0;
+lock m;
+
+thread Worker[2] {
+  lock(m);
+  counter = counter + 1;
+  unlock(m);
+}
+
+final {
+  assert(counter == 2);
+}

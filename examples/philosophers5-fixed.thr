@@ -1,0 +1,20 @@
+// Dining philosophers, 5 philosophers eating twice — FIXED.
+// Everybody takes the lower-numbered fork first (global order).
+const int N = 5;
+semaphore fork[N] = 1;
+
+thread Philosopher[N] {
+  int first = tid;
+  int second = (tid + 1) % N;
+  if (second < first) {
+    first = second;
+    second = tid;
+  }
+  repeat (2) {
+    wait(fork[first]);
+    wait(fork[second]);
+    print("eating", tid);
+    signal(fork[second]);
+    signal(fork[first]);
+  }
+}

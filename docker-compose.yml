@@ -1,0 +1,8 @@
+services:
+  bugreplay:
+    build: .
+    ports:
+      - '5173:5173'
+    env_file:
+      - path: .env
+        required: false

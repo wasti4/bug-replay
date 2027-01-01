@@ -1,0 +1,12 @@
+// Lost update — BUG: data race + assertion failure.
+// `counter = counter + 1` is a read followed by a write. If both workers
+// read 0 before either writes, one increment is lost and counter ends at 1.
+int counter = 0;
+
+thread Worker[2] {
+  counter = counter + 1;
+}
+
+final {
+  assert(counter == 2);
+}

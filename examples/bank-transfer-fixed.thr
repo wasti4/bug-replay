@@ -1,0 +1,29 @@
+// Bank transfer — FIXED.
+// Both transfers acquire the locks in the same global order (A before B),
+// so a circular wait can never form. Money is still conserved.
+int a = 100;
+int b = 100;
+lock lockA;
+lock lockB;
+
+thread TransferAB {
+  lock(lockA);
+  lock(lockB);
+  a = a - 30;
+  b = b + 30;
+  unlock(lockB);
+  unlock(lockA);
+}
+
+thread TransferBA {
+  lock(lockA);
+  lock(lockB);
+  b = b - 50;
+  a = a + 50;
+  unlock(lockB);
+  unlock(lockA);
+}
+
+final {
+  assert(a + b == 200);
+}

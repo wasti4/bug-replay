@@ -1,0 +1,14 @@
+// Check-then-act — BUG: data race + assertion failure.
+// Both threads check the balance, both see 80 >= 50, both withdraw 50:
+// the balance goes negative.
+int balance = 80;
+
+thread Withdraw[2] {
+  if (balance >= 50) {
+    balance = balance - 50;
+  }
+}
+
+final {
+  assert(balance >= 0);
+}

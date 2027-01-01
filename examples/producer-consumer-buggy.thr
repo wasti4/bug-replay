@@ -1,0 +1,41 @@
+// Producer-consumer with a bounded buffer — BUG: deadlock.
+// The producer takes the mutex BEFORE waiting for a free slot. When the
+// buffer is full it sleeps on `empty` while holding the mutex, and the
+// consumer can never enter to free a slot.
+const int N = 2;       // buffer capacity
+const int ITEMS = 3;   // items to transfer
+int buffer[N];
+int head = 0;
+int tail = 0;
+int total = 0;
+semaphore mutex = 1;
+semaphore empty = N;
+semaphore full = 0;
+
+thread Producer {
+  int i = 1;
+  repeat (ITEMS) {
+    wait(mutex);       // BUG: should come after wait(empty)
+    wait(empty);
+    buffer[tail] = i;
+    tail = (tail + 1) % N;
+    signal(mutex);
+    signal(full);
+    i = i + 1;
+  }
+}
+
+thread Consumer {
+  repeat (ITEMS) {
+    wait(full);
+    wait(mutex);
+    total = total + buffer[head];
+    head = (head + 1) % N;
+    signal(mutex);
+    signal(empty);
+  }
+}
+
+final {
+  assert(total == 6);
+}

@@ -1,0 +1,29 @@
+// Bank transfer — BUG: deadlock.
+// TransferAB locks account A then B, TransferBA locks B then A.
+// If both take their first lock, each waits for the other forever.
+int a = 100;
+int b = 100;
+lock lockA;
+lock lockB;
+
+thread TransferAB {
+  lock(lockA);
+  lock(lockB);
+  a = a - 30;
+  b = b + 30;
+  unlock(lockB);
+  unlock(lockA);
+}
+
+thread TransferBA {
+  lock(lockB);
+  lock(lockA);
+  b = b - 50;
+  a = a + 50;
+  unlock(lockA);
+  unlock(lockB);
+}
+
+final {
+  assert(a + b == 200);
+}

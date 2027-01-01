@@ -1,0 +1,549 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/ibm-plex-sans';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+@import '@fontsource/ibm-plex-mono/600.css';
+@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource/instrument-serif/400-italic.css';
+
+/* ------------------------------------------------------------------ tokens
+   "Lab instrument": the chrome is monochrome; colour is reserved for data
+   (threads, bug, ok, race), so every coloured pixel means something. */
+:root,
+[data-theme='dark'] {
+  --bg: #0a0a09;
+  --bg-2: #0f0f0e;
+  --panel: #121211;
+  --panel-solid: #121211;
+  --panel-hi: #1b1b19;
+  --panel-sunk: #0d0d0c;
+  --line: #262624;
+  --line-strong: #3b3b38;
+  --text: #edece5;
+  --muted: #9b998f;
+  --faint: #5f5d56;
+  --accent: #edece5;
+  --accent-ink: #0a0a09;
+  --accent-2: #8aa4ff;
+  --danger: #ff5340;
+  --danger-soft: rgba(255, 83, 64, 0.11);
+  --ok: #4fcb8d;
+  --ok-soft: rgba(79, 203, 141, 0.11);
+  --warn: #f0b429;
+  --glow: none;
+  --t0: #5cb4ff;
+  --t1: #ff7fb3;
+  --t2: #9fd85c;
+  --t3: #f2c14e;
+  --t4: #b49bff;
+  --t5: #ff9557;
+  --t6: #40cfc5;
+  --t7: #d6b48c;
+  --node-neutral: #85827a;
+  --font-scale: 1;
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --bg: #f3f2ed;
+  --bg-2: #eae9e3;
+  --panel: #fbfaf7;
+  --panel-solid: #fbfaf7;
+  --panel-hi: #efeee9;
+  --panel-sunk: #f5f4ef;
+  --line: #dddbd2;
+  --line-strong: #c3c0b5;
+  --text: #171715;
+  --muted: #5b5951;
+  --faint: #99968b;
+  --accent: #171715;
+  --accent-ink: #fbfaf7;
+  --accent-2: #2f56d0;
+  --danger: #d7301f;
+  --danger-soft: rgba(215, 48, 31, 0.08);
+  --ok: #17804f;
+  --ok-soft: rgba(23, 128, 79, 0.09);
+  --warn: #a35f00;
+  --glow: none;
+  --t0: #1f6fc4;
+  --t1: #c2347a;
+  --t2: #4c7a12;
+  --t3: #a87400;
+  --t4: #6a45d6;
+  --t5: #c4501a;
+  --t6: #0f857d;
+  --t7: #8a6338;
+  --node-neutral: #a3a096;
+  color-scheme: light;
+}
+
+[data-present='true'] {
+  --font-scale: 1.22;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-panel: var(--panel);
+  --color-panel-solid: var(--panel-solid);
+  --color-panel-hi: var(--panel-hi);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --font-sans: 'IBM Plex Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-display: 'Instrument Serif', ui-serif, Georgia, serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+html {
+  font-size: calc(14.5px * var(--font-scale));
+}
+
+body {
+  margin: 0;
+  background: var(--line);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-feature-settings: 'ss02', 'tnum';
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent-2) 35%, transparent);
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--accent-2);
+  outline-offset: 1px;
+}
+
+@layer components {
+  /* tiled panels: the app is one sheet divided by hairlines (gap = --line) */
+  .tile {
+    background: var(--panel);
+  }
+
+  /* floating surfaces: dialogs, toasts, badges */
+  .sheet {
+    background: var(--panel-solid);
+    border: 1px solid var(--line-strong);
+    border-radius: 4px;
+    box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.55);
+  }
+  [data-theme='light'] .sheet {
+    box-shadow: 0 18px 50px -14px rgba(23, 23, 21, 0.25);
+  }
+
+  .panel-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .panel-title::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    background: var(--faint);
+  }
+
+  .display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    font-feature-settings: 'lnum';
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    height: 1.95rem;
+    padding: 0 0.75rem;
+    border-radius: 3px;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--text);
+    font-weight: 500;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition:
+      background 120ms ease,
+      border-color 120ms ease,
+      color 120ms ease;
+    white-space: nowrap;
+  }
+  .btn:hover:not(:disabled) {
+    background: var(--panel-hi);
+    border-color: var(--muted);
+  }
+  .btn:active:not(:disabled) {
+    background: var(--line);
+  }
+  .btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--accent) 86%, var(--bg));
+    border-color: transparent;
+  }
+  .btn-danger {
+    border-color: color-mix(in srgb, var(--danger) 60%, transparent);
+    color: var(--danger);
+  }
+  .btn-danger:hover:not(:disabled) {
+    background: var(--danger-soft);
+    border-color: var(--danger);
+  }
+  .btn-ghost {
+    background: transparent;
+    border-color: transparent;
+  }
+  .btn-sm {
+    height: 1.6rem;
+    padding: 0 0.5rem;
+    font-size: 0.76rem;
+  }
+
+  /* keyboard-hint style key cap inside buttons */
+  .kbd {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    color: var(--faint);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 0 0.25rem;
+    line-height: 1.2;
+  }
+  .btn-primary .kbd {
+    color: color-mix(in srgb, var(--accent-ink) 55%, transparent);
+    border-color: color-mix(in srgb, var(--accent-ink) 25%, transparent);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.05rem 0.4rem;
+    border-radius: 2px;
+    border: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .mono {
+    font-family: var(--font-mono);
+  }
+
+  .tab {
+    position: relative;
+    padding: 0.4rem 0.7rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    transition: color 120ms ease;
+  }
+  .tab:hover {
+    color: var(--text);
+  }
+  .tab[data-active='true'] {
+    color: var(--text);
+  }
+  .tab[data-active='true']::after {
+    content: '';
+    position: absolute;
+    left: 0.7rem;
+    right: 0.7rem;
+    bottom: -1px;
+    height: 1.5px;
+    background: var(--text);
+  }
+
+  .scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+
+  /* faint measurement grid for canvases */
+  .grid-paper {
+    background-color: var(--panel-sunk);
+    background-image:
+      linear-gradient(rgba(23, 23, 21, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(23, 23, 21, 0.05) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-position: -1px -1px;
+  }
+  [data-theme='dark'] .grid-paper {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  }
+
+  /* timeline rewind effect */
+  .rewinding {
+    animation: rewind 260ms ease-out;
+  }
+  @keyframes rewind {
+    0% {
+      filter: blur(1px);
+      opacity: 0.7;
+    }
+    100% {
+      filter: none;
+      opacity: 1;
+    }
+  }
+
+  @keyframes pulse-danger {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--danger) 50%, transparent);
+    }
+    50% {
+      box-shadow: 0 0 0 5px transparent;
+    }
+  }
+  .pulse-danger {
+    animation: pulse-danger 1.6s ease-in-out infinite;
+  }
+
+  @keyframes dash {
+    to {
+      stroke-dashoffset: -16;
+    }
+  }
+  .dash-flow {
+    stroke-dasharray: 5 3;
+    animation: dash 0.8s linear infinite;
+  }
+
+  .frost {
+    filter: saturate(0.3) brightness(0.85);
+    transition: filter 400ms ease;
+  }
+
+  input[type='range'].scrubber {
+    accent-color: var(--text);
+    width: 100%;
+  }
+
+  select,
+  input {
+    font: inherit;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* per-thread editor decorations (generated for 8 thread colours) */
+.thr-line-0 {
+  background: color-mix(in srgb, var(--t0) 13%, transparent);
+  box-shadow: inset 3px 0 0 var(--t0);
+}
+.thr-glyph-0 {
+  background: var(--t0);
+  border-radius: 1px;
+  width: 8px !important;
+  height: 8px !important;
+  margin: 6px 0 0 6px;
+}
+.thr-after-0 {
+  color: var(--t0);
+  font-style: italic;
+  opacity: 0.85;
+  font-size: 0.85em;
+}
+.thr-current-0 {
+  background: color-mix(in srgb, var(--t0) 25%, transparent);
+  border-bottom: 2px solid var(--t0);
+}
+.thr-line-1 {
+  background: color-mix(in srgb, var(--t1) 13%, transparent);
+  box-shadow: inset 3px 0 0 var(--t1);
+}
+.thr-glyph-1 {
+  background: var(--t1);
+  border-radius: 1px;
+  width: 8px !important;
+  height: 8px !important;
+  margin: 6px 0 0 6px;
+}
+.thr-after-1 {
+  color: var(--t1);
+  font-style: italic;
+  opacity: 0.85;
+  font-size: 0.85em;
+}
+.thr-current-1 {
+  background: color-mix(in srgb, var(--t1) 25%, transparent);
+  border-bottom: 2px solid var(--t1);
+}
+.thr-line-2 {
+  background: color-mix(in srgb, var(--t2) 13%, transparent);
+  box-shadow: inset 3px 0 0 var(--t2);
+}
+.thr-glyph-2 {
+  background: var(--t2);
+  border-radius: 1px;
+  width: 8px !important;
+  height: 8px !important;
+  margin: 6px 0 0 6px;
+}
+.thr-after-2 {
+  color: var(--t2);
+  font-style: italic;
+  opacity: 0.85;
+  font-size: 0.85em;
+}
+.thr-current-2 {
+  background: color-mix(in srgb, var(--t2) 25%, transparent);
+  border-bottom: 2px solid var(--t2);
+}
+.thr-line-3 {
+  background: color-mix(in srgb, var(--t3) 13%, transparent);
+  box-shadow: inset 3px 0 0 var(--t3);
+}
+.thr-glyph-3 {
+  background: var(--t3);
+  border-radius: 1px;
+  width: 8px !important;
+  height: 8px !important;
+  margin: 6px 0 0 6px;
+}
+.thr-after-3 {
+  color: var(--t3);
+  font-style: italic;
+  opacity: 0.85;
+  font-size: 0.85em;
+}
+.thr-current-3 {
+  background: color-mix(in srgb, var(--t3) 25%, transparent);
+  border-bottom: 2px solid var(--t3);
+}
+.thr-line-4 {
+  background: color-mix(in srgb, var(--t4) 13%, transparent);
+  box-shadow: inset 3px 0 0 var(--t4);
+}
+.thr-glyph-4 {
+  background: var(--t4);
+  border-radius: 1px;
+  width: 8px !important;
+  height: 8px !important;
+  margin: 6px 0 0 6px;
+}
+.thr-after-4 {
+  color: var(--t4);
+  font-style: italic;
+  opacity: 0.85;
+  font-size: 0.85em;
+}
+.thr-current-4 {
+  background: color-mix(in srgb, var(--t4) 25%, transparent);
+  border-bottom: 2px solid var(--t4);
+}
+.thr-line-5 {
+  background: color-mix(in srgb, var(--t5) 13%, transparent);
+  box-shadow: inset 3px 0 0 var(--t5);
+}
+.thr-glyph-5 {
+  background: var(--t5);
+  border-radius: 1px;
+  width: 8px !important;
+  height: 8px !important;
+  margin: 6px 0 0 6px;
+}
+.thr-after-5 {
+  color: var(--t5);
+  font-style: italic;
+  opacity: 0.85;
+  font-size: 0.85em;
+}
+.thr-current-5 {
+  background: color-mix(in srgb, var(--t5) 25%, transparent);
+  border-bottom: 2px solid var(--t5);
+}
+.thr-line-6 {
+  background: color-mix(in srgb, var(--t6) 13%, transparent);
+  box-shadow: inset 3px 0 0 var(--t6);
+}
+.thr-glyph-6 {
+  background: var(--t6);
+  border-radius: 1px;
+  width: 8px !important;
+  height: 8px !important;
+  margin: 6px 0 0 6px;
+}
+.thr-after-6 {
+  color: var(--t6);
+  font-style: italic;
+  opacity: 0.85;
+  font-size: 0.85em;
+}
+.thr-current-6 {
+  background: color-mix(in srgb, var(--t6) 25%, transparent);
+  border-bottom: 2px solid var(--t6);
+}
+.thr-line-7 {
+  background: color-mix(in srgb, var(--t7) 13%, transparent);
+  box-shadow: inset 3px 0 0 var(--t7);
+}
+.thr-glyph-7 {
+  background: var(--t7);
+  border-radius: 1px;
+  width: 8px !important;
+  height: 8px !important;
+  margin: 6px 0 0 6px;
+}
+.thr-after-7 {
+  color: var(--t7);
+  font-style: italic;
+  opacity: 0.85;
+  font-size: 0.85em;
+}
+.thr-current-7 {
+  background: color-mix(in srgb, var(--t7) 25%, transparent);
+  border-bottom: 2px solid var(--t7);
+}
+
+/* Monaco draws its own focus state */
+.monaco-editor :focus-visible,
+.monaco-editor:focus-visible {
+  outline: none;
+}

@@ -1,0 +1,46 @@
+BUG REPLAY   |   Release guide
+
+Use Node.js 24 and a recent desktop browser.
+
+Classroom ZIP    Extract the complete archive. The compiled application is
+                 included. No package installation or provider key is needed.
+GitHub source    Run npm ci and npm run build before the first launch.
+
+  Windows           Double-click DEMO-Windows.cmd in the extracted folder.
+  Any desktop OS    Run node demo.mjs in this folder and open the printed URL.
+  Stop              Press Ctrl+C in the terminal.
+
+The demo listens on 127.0.0.1:4173 or another available local port.
+Keep the terminal open. Opening index.html directly will not start the workers.
+
+TRY THESE STEPS
+
+  1. In Simple mode select Dining Philosophers - Deadlock. Choose Run and Last.
+     Event 8 shows the cycle. Choose What if? to test a consistent fork order.
+  2. Open Advanced mode and click Try: Dining Philosophers. If the welcome
+     dialog is already closed, pick the buggy example and click Hunt.
+  3. Click Point of no return. At step 3 each philosopher holds one fork.
+     Open Explain, choose Show diff, press Esc and click Verify fix.
+     The gallery repair passes a complete search of 72 states.
+  4. Check docs/ISSUES.md for resolved problems or open a new report at
+     https://github.com/wasti4/bug-replay/issues/new/choose
+
+The red trace still describes the original until you choose Apply fix.
+The demo uses local templates. The optional provider is available only in
+the development setup. Do not send private source to an external provider.
+
+FOR REVIEWERS
+
+README.md                 Setup, tests and optional API
+docs/USER_GUIDE.md        Instructions, troubleshooting and bug reports
+docs/architecture.md      Components and design
+docs/language.md          Teaching language reference
+examples/                 Seven paired exercises and repairs
+packages/                 Engine, browser app and optional service source
+packages/web/dist/        Compiled browser app and dependency notices
+e2e/ and packages/*/test/ Browser and automated unit/integration checks
+
+To rebuild, run npm ci and then npm run build from the repository root.
+Use npm run dev for development. Use npm run test:unit for unit tests.
+For browser tests install the matching browser with npx playwright install
+chromium and then run npm run test:e2e.

@@ -1,0 +1,23 @@
+// Lost wakeup / missing signal — FIXED.
+// The flag is read and written under a lock, and the notifier always
+// signals. If the waiter already saw `ready`, the extra signal is harmless.
+bool ready = false;
+lock m;
+semaphore wakeup = 0;
+
+thread Waiter {
+  lock(m);
+  bool r = ready;
+  unlock(m);
+  if (!r) {
+    wait(wakeup);
+  }
+  print("woke up");
+}
+
+thread Notifier {
+  lock(m);
+  ready = true;
+  unlock(m);
+  signal(wakeup);
+}

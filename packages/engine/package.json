@@ -1,0 +1,23 @@
+{
+  "name": "@bugreplay/engine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bug Replay engine: parser, compiler, interpreter, explorer and analysis (pure TypeScript, no DOM)",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "bin": {
+    "bugreplay": "bin/bugreplay.mjs"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "ohm-js": "^17.1.0",
+    "tsx": "^4.20.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5"
+  }
+}

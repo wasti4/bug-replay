@@ -1,0 +1,17 @@
+// Check-then-act — FIXED.
+// The check and the withdrawal happen under one lock, so no other thread
+// can change the balance in between.
+int balance = 80;
+lock account;
+
+thread Withdraw[2] {
+  lock(account);
+  if (balance >= 50) {
+    balance = balance - 50;
+  }
+  unlock(account);
+}
+
+final {
+  assert(balance >= 0);
+}

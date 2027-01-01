@@ -1,0 +1,41 @@
+{
+  "name": "bug-replay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bug Replay — a time machine for concurrency bugs",
+  "type": "module",
+  "workspaces": [
+    "packages/engine",
+    "packages/server",
+    "packages/web"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n server,web -c magenta,cyan \"npm run dev -w @bugreplay/server\" \"npm run dev -w @bugreplay/web\"",
+    "build": "npm run build -w @bugreplay/web",
+    "start": "concurrently -k -n server,web -c magenta,cyan \"npm run start -w @bugreplay/server\" \"npm run preview -w @bugreplay/web\"",
+    "test": "node scripts/test-all.mjs",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
+    "typecheck": "tsc -p packages/engine --noEmit && tsc -p packages/server --noEmit && tsc -p packages/web --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "gen:grammar": "node scripts/gen-grammar.mjs",
+    "check": "bugreplay check",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.29.0",
+    "@playwright/test": "1.63.0",
+    "concurrently": "^9.2.0",
+    "eslint": "^9.29.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^16.2.0",
+    "prettier": "^3.6.0",
+    "typescript": "~5.8.3",
+    "typescript-eslint": "^8.35.0",
+    "vitest": "^3.2.4"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

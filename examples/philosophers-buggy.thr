@@ -1,0 +1,15 @@
+// Dining philosophers (3 philosophers) — BUG: deadlock.
+// Every philosopher picks up the LEFT fork first and then the RIGHT one.
+// If all three grab their left fork at the same moment, nobody can ever get
+// a right fork: a circular wait. It only happens under some schedules.
+semaphore fork[3] = 1;
+
+thread Philosopher[3] {
+  int left = tid;
+  int right = (tid + 1) % 3;
+  wait(fork[left]);
+  wait(fork[right]);
+  print("eating", tid);
+  signal(fork[right]);
+  signal(fork[left]);
+}
